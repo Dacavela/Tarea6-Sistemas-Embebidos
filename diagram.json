@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "author": "David Castillo",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-rgb-led",
+      "id": "rgb1",
+      "top": 80,
+      "left": 480,
+      "attrs": {
+        "common": "cathode"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rRojo",
+      "top": 40,
+      "left": 330,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rVerde",
+      "top": 90,
+      "left": 330,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rAzul",
+      "top": 140,
+      "left": 330,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 280,
+      "left": 430,
+      "attrs": {
+        "color": "green",
+        "label": "WAKE UP"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "rPulldown",
+      "top": 230,
+      "left": 330,
+      "attrs": {
+        "value": "10000"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:D25",
+      "rRojo:1",
+      "red",
+      [
+        "h40"
+      ]
+    ],
+    [
+      "rRojo:2",
+      "rgb1:R",
+      "red",
+      [
+        "h20"
+      ]
+    ],
+    [
+      "esp:D26",
+      "rVerde:1",
+      "green",
+      [
+        "h60"
+      ]
+    ],
+    [
+      "rVerde:2",
+      "rgb1:G",
+      "green",
+      [
+        "h20"
+      ]
+    ],
+    [
+      "esp:D27",
+      "rAzul:1",
+      "blue",
+      [
+        "h80"
+      ]
+    ],
+    [
+      "rAzul:2",
+      "rgb1:B",
+      "blue",
+      [
+        "h20"
+      ]
+    ],
+    [
+      "rgb1:COM",
+      "esp:GND.1",
+      "black",
+      [
+        "v80",
+        "h-100"
+      ]
+    ],
+    [
+      "esp:D33",
+      "btn1:1.l",
+      "orange",
+      [
+        "h70",
+        "v120"
+      ]
+    ],
+    [
+      "btn1:2.l",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "esp:D33",
+      "rPulldown:1",
+      "orange",
+      [
+        "h40"
+      ]
+    ],
+    [
+      "rPulldown:2",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "serialMonitor": {
+    "display": "terminal",
+    "collapse": false,
+    "convertEol": true
+  },
+  "dependencies": {}
+}
